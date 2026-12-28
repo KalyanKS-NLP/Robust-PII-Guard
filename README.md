@@ -1,4 +1,4 @@
-# Robust-PII: Dataset, Benchmark, and Guardrail Models for PII Detection
+# Robust-PII: Dataset, Benchmark, and Models for PII Detection
 
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-kalyan--ks%2FRobust--PII--Dataset-yellow)](https://huggingface.co/datasets/kalyan-ks/Robust-PII-Dataset)
 [![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-Robust--PII--Guard%20(17M--380M)-yellow)](#robust-pii-guard-models)
