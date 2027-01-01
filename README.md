@@ -2,17 +2,18 @@
 
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-kalyan--ks%2FRobust--PII--Dataset-yellow)](https://huggingface.co/datasets/kalyan-ks/Robust-PII-Dataset)
 [![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-Robust--PII--Guard%20(17M--380M)-yellow)](#robust-pii-guard-models)
+[![Hugging Face Leaderboard](https://img.shields.io/badge/%F0%9F%A4%97%20Leaderboard-Robust--PII--Guard--Eval-orange)](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard-Eval-Leaderboard)
 [![Hugging Face Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Demo-kalyan--ks%2FRobust--PII--Guard-blue)](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Language](https://img.shields.io/badge/Language-English%20(US%20%2B%20Intl)-lightgrey)](#considerations--limitations)
 
-[**Dataset on Hugging Face**](https://huggingface.co/datasets/kalyan-ks/Robust-PII-Dataset) | [**Models**](#robust-pii-guard-models) | [**Demo**](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard) | [**Quickstart**](#quickstart) | [**Dataset Structure**](#dataset-structure) | [**Evaluation Metrics**](#evaluation-metrics) | [**Leaderboard**](#pii-detectors-leaderboard) | [**Citation**](#citation)
+[**Dataset on Hugging Face**](https://huggingface.co/datasets/kalyan-ks/Robust-PII-Dataset) | [**Models**](#robust-pii-guard-models) | [**Live Leaderboard**](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard-Eval-Leaderboard) | [**Live Demo**](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard) | [**Quickstart**](#quickstart) | [**Dataset Structure**](#dataset-structure) | [**Evaluation Metrics**](#evaluation-metrics) | [**Leaderboard**](#pii-detectors-leaderboard) | [**Citation**](#citation)
 
 ---
 
 ## Overview
 
-**Robust-PII-Dataset** is a large-scale English (`50% us` + `50% intl`) PII training and evaluation dataset comprising **56,200 documents** (**48,000** `train`, **3,200** `validation`, **5,000** blind OOD `test`), **171,116 real PII spans**, and **127,523 planted non-PII decoys** across **39 unified PII categories**. We also release **[Robust-PII-Guard](#robust-pii-guard-models)** a family of 5 open-weights token-classification models (`17M`–`380M` parameters) trained on this corpus to detect and redact real personal data **without over-redacting benign look-alikes or clean text**.
+**Robust-PII-Dataset** is a large-scale English (`50% us` + `50% intl`) PII training and evaluation dataset comprising **56,200 documents** (**48,000** `train`, **3,200** `validation`, **5,000** blind OOD `test`), **171,116 real PII spans**, and **127,523 planted non-PII decoys** across **39 unified PII categories**. We also release **[Robust-PII-Guard](#robust-pii-guard-models)**, a family of 6 open-weights token-classification models (`17M`–`380M` parameters) trained on this corpus to detect and redact real personal data **without over-redacting benign look-alikes or clean text**.
 
 Every split follows a stratified **4-Bucket Instance Polarity Architecture (`40 / 25 / 25 / 10`)**:
 
@@ -48,14 +49,15 @@ As a result, detectors trained on existing open corpora miss triggerless or nois
 
 **Robust-PII-Guard** is a family of PII detection (`17M`–`380M` parameters) models fine-tuned on the 48,000-document `train` split (`79 BIO` tags across **39 unified PII categories**):
 
-- **Top-Ranked Performance:** Ranks **#1–#5** on **Robust PII Detect Bench** (`86.71–97.40` `PII-Detect Score`), outperforming existing open-weights PII detectors (`43.56–65.91`) while keeping `Decoy FPR_entity` at **0.20%–1.60%** and `Clean Doc FPR` at **0.00%–2.40%**.
+- **Top-Ranked Performance:** Ranks **#1–#6** on **Robust PII Detect Bench** (`86.71–97.40` `PII-Detect Score`), outperforming existing open-weights PII detectors (`43.56–65.91`) while keeping `Decoy FPR_entity` at **0.20%–1.60%** and `Clean Doc FPR` at **0.00%–2.40%**.
 - **Multi-Format Local PII Detector:** Runs locally with zero external API calls across unstructured prose, multi-turn chats, clinical notes, forms, tables, and technical payloads (JSON, SQL, server logs) for LLM/RAG guardrails, log redaction, and dataset anonymization.
 
 | Model | Params | PII-Detect Score (`↑`) | Clean Doc FPR (`↓`) | Recommended Use |
 | :--- | :---: | :---: | :---: | :--- |
 | [`kalyan-ks/Robust-PII-Guard-Large`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Large) | 380M | **97.40** | 0.00% | Maximum accuracy & `0.00%` clean-doc false alarms |
+| [`kalyan-ks/Robust-PII-Guard-Small-V2`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Small-V2) | 61M | **96.39** | 1.80% | Best sub-100M accuracy-to-size tradeoff (`EdgeCoder / DeBERTa-v2`) |
 | [`kalyan-ks/Robust-PII-Guard-Base`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Base) | 150M | **96.08** | 0.60% | Balanced production GPU / server deployment |
-| [`kalyan-ks/Robust-PII-Guard-Tiny`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Tiny) | 31M | **94.36** | 1.80% | Best sub-100M accuracy-to-size tradeoff |
+| [`kalyan-ks/Robust-PII-Guard-Tiny`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Tiny) | 31M | **94.36** | 1.80% | Best sub-50M lightweight local & edge deployment |
 | [`kalyan-ks/Robust-PII-Guard-Small`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Small) | 68M | **91.55** | 1.40% | Compact ModernBERT local deployment |
 | [`kalyan-ks/Robust-PII-Guard-Nano`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Nano) | 17M | **86.71** | 2.40% | High-throughput CPU, on-device, & edge pipelines |
 
@@ -117,8 +119,8 @@ As a result, detectors trained on existing open corpora miss triggerless or nois
 ### 1. Detect & Redact PII with `Robust-PII-Guard`
 
 ```bash
-# transformers >= 5.20.0 is required for UltraBERT (Large / Base)
-pip install -U "transformers>=5.20.0" torch sentencepiece 
+# transformers >= 5.20.0 is required for UltraBERT (Large / Base); sentencepiece + protobuf for EdgeCoder (Small-V2 / Tiny)
+pip install -U "transformers>=5.20.0" torch sentencepiece protobuf
 ```
 
 ```python
@@ -130,7 +132,7 @@ from transformers import AutoTokenizer, pipeline
 class RobustPIIGuard:
     def __init__(
         self,
-        model_id: str = "kalyan-ks/Robust-PII-Guard-Large",  # or -Base, -Tiny, -Small, -Nano
+        model_id: str = "kalyan-ks/Robust-PII-Guard-Large",  # or -Small-V2, -Base, -Tiny, -Small, -Nano
         threshold: float = 0.5,
         max_length: int = 2048,
         stride: int = 128,
@@ -400,7 +402,7 @@ Both `validation` and `test` evaluate **dual out-of-distribution (OOD) generaliz
 
 ## Evaluation Metrics
 
-In **Robust PII Detect Bench**, models are evaluated on the **5,000-instance blind OOD `test` split** (`14,407` real PII spans + `11,372` planted decoys + `500` clean zero-PII documents) at a uniform uncalibrated **`0.5` confidence threshold** under a fair **Supported-Label Protocol (`Coverage: X / 39`)**: each model is scored *only* on the subset `X` (`1 ≤ X ≤ 39`) of canonical PII labels it natively supports (merging split sub-tags like `first_name + last_name → PERSON`, grouping 8-tag umbrella models into their native coarse tags, and treating predictions on unsupported real PII spans as **neutral ignore-zones**).
+In **Robust PII Detect Bench**, models are evaluated on the **5,000-instance blind OOD `test` split** (`14,407` real PII spans + `11,372` planted decoys + `500` clean zero-PII documents) at a uniform uncalibrated **`0.5` confidence threshold** under a fair **Supported-Label Protocol (`Coverage: X / 39`)**: each model is scored *only* on the subset `X` (`1 ≤ X ≤ 39`) of canonical PII labels it natively supports (merging split sub-tags like `first_name + last_name → PERSON`, grouping coarse umbrella-tag models into their native broad categories, and treating predictions on unsupported real PII spans as **neutral ignore-zones**).
 
 ### 1. Detection Pillar (65% Weight — Catching Real PII `↑`)
 
@@ -435,33 +437,37 @@ In **Robust PII Detect Bench**, models are evaluated on the **5,000-instance bli
 
 ## PII Detectors Leaderboard
 
-We evaluated **18 dedicated open-weights PII detectors**—spanning our 5 fine-tuned `Robust-PII-Guard` models (`17M`–`380M`), industry PII classifiers, Nemotron/clinical token classifiers, and zero-shot GLiNER span extractors—across all 5,000 blind OOD `test` instances:
+We evaluated **22 dedicated open-weights PII detectors**—spanning our 6 fine-tuned `Robust-PII-Guard` models (`17M`–`380M`), industry PII classifiers, Nemotron/clinical/community token classifiers, and zero-shot GLiNER span extractors—across all 5,000 blind OOD `test` instances (explore interactive breakdowns and submit new models on the **[Live Leaderboard Space](https://huggingface.co/spaces/kalyan-ks/Robust-PII-Guard-Eval-Leaderboard)**):
 
 | Rank | Model | Size | Coverage (`X/39`) | PII-Detect Score (`↑`) | Char-F<sub>2</sub> (`↑`) | Strict F<sub>1</sub> (`↑`) | Macro F<sub>1</sub> (`↑`) | Decoy FPR<sub>ent</sub> (`↓`) | Decoy FPR<sub>inst</sub> (`↓`) | Clean Doc FPR (`↓`) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [`kalyan-ks/Robust-PII-Guard-Large`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Large) | 380M | 39 / 39 | **97.40** | **98.84%** | **93.57%** | **91.73%** | **0.20%** | **0.80%** | **0.00%** |
-| 2 | [`kalyan-ks/Robust-PII-Guard-Base`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Base) | 150M | 39 / 39 | **96.08** | 97.88% | 90.89% | 89.13% | 0.51% | 1.96% | 0.60% |
-| 3 | [`kalyan-ks/Robust-PII-Guard-Tiny`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Tiny) | 31M | 39 / 39 | **94.36** | 96.39% | 89.11% | 85.70% | 1.37% | 5.32% | 1.80% |
-| 4 | [`kalyan-ks/Robust-PII-Guard-Small`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Small) | 68M | 39 / 39 | **91.55** | 95.05% | 81.74% | 77.32% | 1.24% | 5.04% | 1.40% |
-| 5 | [`kalyan-ks/Robust-PII-Guard-Nano`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Nano) | 17M | 39 / 39 | **86.71** | 91.19% | 73.03% | 65.50% | 1.60% | 6.52% | 2.40% |
-| 6 | `openai/privacy-filter` | ~1.5B/50M | 23 / 39 | **65.91** | 79.51% | 57.88% | 52.40% | 42.19% | 63.51% | 8.00% |
-| 7 | `cisco-ai/pii-scanner` | 141M | 11 / 39 | **57.59** | 69.09% | 47.80% | 44.83% | 47.92% | 67.98% | 7.60% |
-| 8 | `antoniogr7/pii-identifier-v0.1` | 149M | 31 / 39 | **55.32** | 72.81% | 40.02% | 36.22% | 46.02% | 80.07% | 22.00% |
-| 9 | `OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1` | 434M | 31 / 39 | **53.39** | 74.59% | 36.67% | 38.80% | 54.18% | 84.41% | 22.60% |
-| 10 | `OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1` | 44M | 31 / 39 | **52.92** | 74.66% | 33.91% | 34.49% | 51.84% | 83.15% | 25.20% |
-| 11 | `perplexity-ai/PII-Tracer` | ~600M | 23 / 39 | **52.40** | 85.26% | 63.54% | 56.22% | 73.12% | 91.77% | 16.40% |
-| 12 | `Protegrity/protegrity-pii` | 278M | 31 / 39 | **51.79** | 71.43% | 47.71% | 34.20% | 60.62% | 88.39% | 13.20% |
-| 13 | `fastino/gliner2-privacy-filter-PII-multi` | ~307M | 39 / 39 | **51.64** | 64.09% | 51.14% | 42.89% | 48.85% | 81.92% | 54.00% |
-| 14 | `kalyan-ks/ettin-68m-nemotron-pii` | 68M | 31 / 39 | **51.19** | 70.04% | 29.64% | 25.93% | 49.04% | 83.31% | 18.80% |
-| 15 | `kalyan-ks/ettin-32m-nemotron-pii` | 32M | 31 / 39 | **49.34** | 67.19% | 27.10% | 23.84% | 47.62% | 81.49% | 26.80% |
-| 16 | `OpenMed/privacy-filter-multilingual-v2` | ~1B/50M | 24 / 39 | **48.94** | 70.28% | 35.43% | 30.90% | 56.08% | 83.21% | 38.40% |
-| 17 | `nvidia/gliner-PII` | ~570M | 39 / 39 | **43.60** | 65.82% | 34.49% | 44.24% | 55.17% | 86.80% | 82.00% |
-| 18 | `knowledgator/gliner-stream-pii-v1.0` | ~600M | 39 / 39 | **43.56** | 64.93% | 39.43% | 37.43% | 53.91% | 88.12% | 86.60% |
+| 2 | [`kalyan-ks/Robust-PII-Guard-Small-V2`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Small-V2) | 61M | 39 / 39 | **96.39** | 97.92% | 91.77% | 91.29% | 0.50% | 2.04% | 1.80% |
+| 3 | [`kalyan-ks/Robust-PII-Guard-Base`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Base) | 150M | 39 / 39 | **96.08** | 97.88% | 90.89% | 89.13% | 0.51% | 1.96% | 0.60% |
+| 4 | [`kalyan-ks/Robust-PII-Guard-Tiny`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Tiny) | 31M | 39 / 39 | **94.36** | 96.39% | 89.11% | 85.70% | 1.37% | 5.32% | 1.80% |
+| 5 | [`kalyan-ks/Robust-PII-Guard-Small`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Small) | 68M | 39 / 39 | **91.55** | 95.05% | 81.74% | 77.32% | 1.24% | 5.04% | 1.40% |
+| 6 | [`kalyan-ks/Robust-PII-Guard-Nano`](https://huggingface.co/kalyan-ks/Robust-PII-Guard-Nano) | 17M | 39 / 39 | **86.71** | 91.19% | 73.03% | 65.50% | 1.60% | 6.52% | 2.40% |
+| 7 | `openai/privacy-filter` | ~1.5B/50M | 23 / 39 | **65.91** | 79.51% | 57.88% | 52.40% | 42.19% | 63.51% | 8.00% |
+| 8 | `emretheus/callmedoe-pii` | 140M | 24 / 39 | **59.01** | 79.35% | 59.86% | 47.02% | 58.97% | 84.88% | 3.60% |
+| 9 | `cisco-ai/pii-scanner` | 141M | 11 / 39 | **57.59** | 69.09% | 47.80% | 44.83% | 47.92% | 67.98% | 7.60% |
+| 10 | `antoniogr7/pii-identifier-v0.1` | 149M | 31 / 39 | **55.32** | 72.81% | 40.02% | 36.22% | 46.02% | 80.07% | 22.00% |
+| 11 | `Horizon-Labs/pii-redactor-small` | 141M | 27 / 39 | **53.61** | 76.70% | 40.24% | 36.63% | 58.95% | 88.75% | 10.60% |
+| 12 | `OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1` | 434M | 31 / 39 | **53.39** | 74.59% | 36.67% | 38.80% | 54.18% | 84.41% | 22.60% |
+| 13 | `OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1` | 44M | 31 / 39 | **52.92** | 74.66% | 33.91% | 34.49% | 51.84% | 83.15% | 25.20% |
+| 14 | `Horizon-Labs/pii-redactor-base` | 308M | 27 / 39 | **52.49** | 78.89% | 38.12% | 34.20% | 63.02% | 90.77% | 11.20% |
+| 15 | `perplexity-ai/PII-Tracer` | ~600M | 23 / 39 | **52.40** | 85.26% | 63.54% | 56.22% | 73.12% | 91.77% | 16.40% |
+| 16 | `Protegrity/protegrity-pii` | 278M | 31 / 39 | **51.79** | 71.43% | 47.71% | 34.20% | 60.62% | 88.39% | 13.20% |
+| 17 | `fastino/gliner2-privacy-filter-PII-multi` | ~307M | 39 / 39 | **51.64** | 64.09% | 51.14% | 42.89% | 48.85% | 81.92% | 54.00% |
+| 18 | `kalyan-ks/ettin-68m-nemotron-pii` | 68M | 31 / 39 | **51.19** | 70.04% | 29.64% | 25.93% | 49.04% | 83.31% | 18.80% |
+| 19 | `kalyan-ks/ettin-32m-nemotron-pii` | 32M | 31 / 39 | **49.34** | 67.19% | 27.10% | 23.84% | 47.62% | 81.49% | 26.80% |
+| 20 | `OpenMed/privacy-filter-multilingual-v2` | ~1B/50M | 24 / 39 | **48.94** | 70.28% | 35.43% | 30.90% | 56.08% | 83.21% | 38.40% |
+| 21 | `nvidia/gliner-PII` | ~570M | 39 / 39 | **43.60** | 65.82% | 34.49% | 44.24% | 55.17% | 86.80% | 82.00% |
+| 22 | `knowledgator/gliner-stream-pii-v1.0` | ~600M | 39 / 39 | **43.56** | 64.93% | 39.43% | 37.43% | 53.91% | 88.12% | 86.60% |
 
 ### Key Insights
 
-- **Training with decoys and clean text eliminates severe over-redaction:** Existing broad-coverage PII detectors mistake roughly half of all decoys for real PII and score only **43.56–55.32**, whereas models trained on **Robust-PII-Dataset** reach **86.71–97.40** across all `39 / 39` labels while keeping `Decoy FPR_entity` below **1.60%** and `Clean Doc FPR` at **0.00%–2.40%**.
-- **Better data beats bigger models:** Our smallest `17M` model (`Robust-PII-Guard-Nano`, **86.71**) outperforms off-the-shelf PII models up to `1.5B` parameters. On the exact same `68M` Ettin backbone, training on **Robust-PII-Dataset** instead of `Nemotron-PII` boosts `PII-Detect Score` by **+40.36 points** (`91.55` vs. `51.19`).
+- **Training with decoys and clean text eliminates severe over-redaction:** Existing broad-coverage PII detectors (`≥ 25 / 39` labels) mistake roughly half of all decoys for real PII (`46.02%–63.02%`) and score only **43.56–55.32** (while narrower-schema baselines reach at most **65.91**), whereas models trained on **Robust-PII-Dataset** reach **86.71–97.40** across all `39 / 39` labels while keeping `Decoy FPR_entity` below **1.60%** and `Clean Doc FPR` at **0.00%–2.40%**.
+- **Better data beats bigger models:** Our smallest `17M` model (`Robust-PII-Guard-Nano`, **86.71**) outperforms off-the-shelf PII models up to `1.5B` parameters, while our `61M` `Robust-PII-Guard-Small-V2` (**96.39**) even surpasses our `2.5x` larger `150M` `Base` model (**96.08**). On the exact same `68M` Ettin backbone, training on **Robust-PII-Dataset** instead of `Nemotron-PII` boosts `PII-Detect Score` by **+40.36 points** (`91.55` vs. `51.19`).
 - **High recall alone is insufficient for production:** `perplexity-ai/PII-Tracer` achieves the highest `Char-F2` (`85.26%`) among existing models, yet trails `openai/privacy-filter` overall (`52.40` vs. `65.91`) because it falsely masks **73.12%** of benign decoys.
 - **Zero-shot prompt flooding triggers clean-traffic false alarms:** Prompting zero-shot GLiNER models with all `39` categories provides full coverage out of the box, but falsely redacts **54.00%–86.60%** of `PII_FREE_CLEAN` documents containing zero PII.
 
@@ -470,7 +476,7 @@ We evaluated **18 dedicated open-weights PII detectors**—spanning our 5 fine-t
 ## Considerations & Limitations
 
 - **Language Scope:** All 56,200 documents and `Robust-PII-Guard` models target English (`50.0%` `us`, `50.0%` `intl` across `gb`, `ca`, `au`, `eu`, and `apac`); non-English languages and non-Latin scripts are not covered.
-- **Model Inference & Thresholds:** All `Robust-PII-Guard` models were fine-tuned on sequences up to `2,048` tokens—use sliding-window inference (`max_length=2048`, `stride=128`, enabled by default in `RobustPIIGuard`) on longer documents. Native `UltraBERT` support (`Large` / `Base`) requires `transformers >= 5.20.0`, and recall-critical workflows can lower `threshold` below the `0.5` benchmark default (or use each model's bundled `calibration_config.json`).
+- **Model Inference & Thresholds:** All `Robust-PII-Guard` models were fine-tuned on sequences up to `2,048` tokens—use sliding-window inference (`max_length=2048`, `stride=128`, enabled by default in `RobustPIIGuard`) on longer documents. Native `UltraBERT` support (`Large` / `Base`) requires `transformers >= 5.20.0`, `EdgeCoder` / `DeBERTa-v2` models (`Small-V2` / `Tiny`) should prefer `bfloat16` or `float32` over `float16` for manual mixed-precision inference, and recall-critical workflows can lower `threshold` below the `0.5` benchmark default (or use each model's bundled `calibration_config.json`).
 - **Coverage-Aware Benchmarking:** Under the Supported-Label Protocol, narrow-schema detectors (`X < 39`) are evaluated fairly on their supported label subset without penalty for out-of-schema entities, so `PII-Detect Score` should always be interpreted alongside `Coverage (X/39)`.
 - **Synthetic Origin:** Contains zero real human PII; all entities, documents, and decoys are synthetically and procedurally generated and verified through 25+ checksum validators, a 26-scheme Checksum-Breaker, and cross-family LLM-as-a-Judge quality gates.
 
